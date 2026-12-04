@@ -1,15 +1,12 @@
+# Gelezen door VS Code (EditorConfig-extensie), IntelliJ IDEA en Visual Studio.
 root = true
 
 [*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
 indent_style = space
 indent_size = 2
-end_of_line = lf
-charset = utf-8
-insert_final_newline = true
 
 [*.cs]
-indent_style = space
 indent_size = 4
-end_of_line = lf
-charset = utf-8
-insert_final_newline = true

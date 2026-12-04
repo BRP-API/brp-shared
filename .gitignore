@@ -10,4 +10,19 @@ c*.suo
 [Rr]elease/
 [Oo]bj/
 
+# IDE (Visual Studio, IntelliJ IDEA, VS Code)
 .vs/
+.idea/
+*.iml
+.vscode/*
+# Gedeelde debugconfiguratie mag in git.
+!.vscode/launch.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lokale secrets (o.a. wachtwoorden voor .docker/db.yml)
+.env
+.env.*
+!.env.example

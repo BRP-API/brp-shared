@@ -1,0 +1,4 @@
+# Altijd LF in de repo en in de checkout, ook op Windows. Shellscripts en git hooks falen met
+# CRLF ("$'\r': command not found"), en de features worden via repo-sync in Linux-containers
+# gedraaid.
+* text=auto eol=lf
