@@ -11,6 +11,8 @@ on:
 permissions:
   contents: read
   actions: write
+  # Nodig om het private image ghcr.io/brp-api/brp-testdata-db te pullen
+  packages: read
 
 env:
   NODE_VERSION: '24'
@@ -32,6 +34,13 @@ jobs:
         uses: ./.github/actions/zet-run-bash-scripts-permission
         with:
           path-bash-file-or-folder: ./scripts/*
+
+      - name: Login bij GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Start containers
         run: |
