@@ -1,0 +1,18 @@
+# Security: houdt de op commit-SHA gepinde actions actueel, zodat pinnen niet leidt tot
+# verouderde, kwetsbare afhankelijkheden. Dependabot opent wekelijks pull requests met updates.
+version: 2
+updates:
+  # Werkt de commit-SHA's van de GitHub Actions bij (inclusief de versie-comment).
+  # "/" dekt .github/workflows; de lokale composite actions staan in eigen mappen
+  # en moeten apart worden genoemd.
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    groups:
+      # Eén pull request voor alle action-updates in plaats van één per action.
+      github-actions:
+        patterns:
+          - "*"
