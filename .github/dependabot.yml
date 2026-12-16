@@ -16,3 +16,20 @@ updates:
       github-actions:
         patterns:
           - "*"
+
+  # Houdt de npm-pakketten van de Cucumber-specs en de tooling (redocly, nswag) actueel.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      # chai 5+ is alleen nog ESM; de stepdefs laden chai met require().
+      - dependency-name: "chai"
+        update-types: ["version-update:semver-major"]
+    groups:
+      # Eén pull request voor alle patch- en minor-updates; major-updates
+      # komen los binnen, zodat ze apart beoordeeld worden.
+      npm-minor-en-patch:
+        update-types:
+          - minor
+          - patch
